@@ -1,3 +1,5 @@
+<?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -8,7 +10,7 @@ class Item extends Model
 {
     use HasFactory;
 
-    protected $editable = [
+    protected $fillable = [
         'uuid',
         'name',
         'description',
@@ -16,10 +18,18 @@ class Item extends Model
         'status',
     ];
 
-    protected static function generate()
+    protected static function booted()
     {
         static::creating(function ($item) {
-            $item->uuid = Str::uuid();
+            $item->uuid = (string) Str::uuid();
         });
+    }
+
+    /**
+     * Use uuid for route model binding so API routes accept UUIDs.
+     */
+    public function getRouteKeyName()
+    {
+        return 'uuid';
     }
 }

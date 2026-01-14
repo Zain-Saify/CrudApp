@@ -1,10 +1,9 @@
-// routes/api.php
-use App\Http\Controllers\ItemController;
+<?php
+
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ItemController;
 
-Route::apiResource('items',ItemController::class);
-Route::get('/items', [ItemController::class)
+Route::apiResource('items', ItemController::class);
 Route::get('/items', [ItemController::class, 'index']);
 Route::get('/items/{item}', [ItemController::class, 'show']);
 Route::post('/items', [ItemController::class, 'store']);

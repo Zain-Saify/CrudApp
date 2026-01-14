@@ -11,6 +11,11 @@ export default defineConfig({
         }),
         vue(),
     ],
+    resolve: {
+        alias: {
+            'vue': 'vue/dist/vue.esm-bundler.js'
+        }
+    },
     server: {
         watch: {
             ignored: ['**/storage/framework/views/**'],
